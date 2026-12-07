@@ -1,0 +1,56 @@
+seed: 202607271
+experiment:
+  output_basename: training
+  method_name: PMD-scHiC
+  benchmark_name: benchmark
+  loss_scheme: unified_completion_coefficient_free
+  split_protocol: five-fold cross-validation by cell
+  fold: null
+data:
+  genome_build: GRCh38
+  student_output_dir: null
+  teacher_output_dir: data/gm12878_bulk_1mb
+  resolution: 1000000
+  min_offset: 1
+  max_offset: 50
+  patch_size: 64
+  stride: 32
+  mask_fraction: 0.15
+  group_size: 6
+  max_train_coordinate_groups: 96
+  max_eval_coordinate_groups: 48
+initialization:
+  teacher_checkpoint: null
+  teacher_policy: trained_from_scratch_in_this_run
+teacher_model:
+  base_channels: 16
+  feature_channels: 64
+model:
+  in_channels: 2
+  shared_channels: 20
+  specific_base_channels: 10
+  specific_feature_channels: 40
+  teacher_feature_channels: 64
+  specific_scale: 0.25
+  evidence_floor: 0.25
+  copy_observed: true
+student_training:
+  epochs: 20
+  batch_size: 8
+  learning_rate: 0.0004
+  weight_decay: 0.0001
+  num_workers: 4
+  early_stopping_patience: 5
+  minimum_delta: 0.0001
+  gradient_clip_norm: 1.0
+  specific_attribution_weight: 0.5
+  bulk_structure_weight: 0.55
+  bulk_fine_fraction: 0.7142857142857143
+  bulk_insulation_fraction: 0.2857142857142857
+  insulation_window: 5
+  teacher_warmup_epochs: 1
+  teacher_ramp_epochs: 2
+  output_dir: results/placeholder/training
+benchmark:
+  evaluation_split: test
+  scope_policy: method-native leading bins; missing HiCENT tails excluded

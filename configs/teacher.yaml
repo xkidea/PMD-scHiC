@@ -1,0 +1,42 @@
+seed: 20260763
+data:
+  genome_build: GRCh38
+  teacher_output_dir: data/gm12878_bulk_1mb
+  resolution: 1000000
+  min_offset: 1
+  max_offset: 50
+  patch_size: 64
+  stride: 32
+model:
+  base_channels: 16
+  feature_channels: 64
+teacher_training:
+  train_chromosomes:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  val_chromosomes:
+  - 20
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  early_stopping_patience: 4
+  minimum_delta: 0.0001
+  gradient_clip_norm: 1.0
